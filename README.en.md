@@ -65,7 +65,7 @@ A custom Home Assistant card that displays your complete solar energy system —
 ### 🎛️ Config Editor
 - **Accordion sections** — entities grouped by category, expand/collapse each section
 - **ha-entity-picker** — native HA dropdown, auto-filtered by entity domain
-- **5 languages**: 🇻🇳 Tiếng Việt / 🇬🇧 English / 🇩🇪 Deutsch / 🇮🇹 Italiano / 🇫🇷 Français
+- **6 languages**: 🇻🇳 Tiếng Việt / 🇬🇧 English / 🇩🇪 Deutsch / 🇮🇹 Italiano / 🇫🇷 Français / 🇵🇱 Polski
 
 ---
 

@@ -218,6 +218,38 @@ const I18N = {
       else if(isDisch&&battSoc<20) msg+=` ⚠️ Batterie faible (${bPct}%) !`;
       return msg;
     }
+  },
+  pl: {
+    tomorrow:'Jutro', sunrise:'Wschód', sunset:'Zachód', dayPct:'dnia',
+    daytime:'Dzień', nighttime:'Noc',
+    charging:'🔋⚡ Ładowanie', discharging:'🔋🔁 Rozładowanie', standby:'⏳ Czuwanie',
+    exportGrid:'Eksport', importGrid:'Sieć',
+    homeConsume:'Zużycie', battLabel:'🔋 Bateria',
+    etaFull:'⚡ Pełne ładowanie za: ', etaLeft:'🔁 Pozostało czasu: ',
+    slowCharge:'⚡ Ładowanie bardzo wolne', slowDisch:'🔁 Rozładowanie bardzo wolne',
+    solarStat:'Solar', gridStat:'Z sieci', consumeStat:'Zużycie',
+    savingStat:'Oszczędność', systemStat:'⚙️ SYSTEM', statsTitle:'Statystyki dzisiejsze',
+    solarProduced:'Solar', solarUsed:'Dom zużył',
+    forecastToday:'☀️ Prognoza dziś', forecastTmr:'☀️ Prognoza jutro',
+    actualToday:'☀️ Faktyczne dziś', peakForecast:'Prognoza', actualNow:'Faktyczne',
+    condMap:{'sunny':'☀️ Słonecznie','clear-night':'🌙 Bezchmurna noc','partlycloudy':'⛅ Częściowe zachmurzenie','cloudy':'☁️ Pochmurno','rainy':'🌧️ Deszczowo','pouring':'⛈️ Ulewa','lightning':'⚡ Burza','fog':'🌫️ Mgła','windy':'💨 Wietrznie'},
+    days:['Niedziela','Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota'],
+    months:['Sty','Lut','Mar','Kwi','Maj','Cze','Lip','Sie','Wrz','Paź','Lis','Gru'],
+    ticker(ws,daily,dailyuse,savFmt,cur,bPct,isCharge,isDisch,battSoc){
+      const kw=parseFloat(daily); let msg='';
+      if(ws==='rainy'||ws==='pouring') msg=`🌧️ Deszczowy dzień, solar ograniczony${kw>0?' — wyprodukowano '+daily+' kWh':''}.`;
+      else if(ws==='lightning') msg='⛈️ Zła pogoda, solar wstrzymany.';
+      else if(ws==='cloudy') msg=`☁️ Pochmurno, solar ograniczony${kw>0?' — '+daily+' kWh':''}.`;
+      else if(ws==='partlycloudy') msg=`⛅ Częściowe zachmurzenie — wyprodukowano ${daily} kWh, dom zużył ${dailyuse} kWh.`;
+      else if(ws==='sunny'){ if(kw>15) msg=`☀️ Świetne słońce — wyprodukowano ${daily} kWh, dom zużył ${dailyuse} kWh!`; else if(kw>8) msg=`☀️ Dobre słońce — wyprodukowano ${daily} kWh, dom zużył ${dailyuse} kWh.`; else msg=`☀️ Słonecznie, ale produkcja niska — ${daily} kWh.`; }
+      else if(ws==='fog') msg='🌫️ Gęsta mgła, słaba wydajność solar.';
+      else if(ws==='windy') msg=`💨 Wietrznie, solar normalny — wyprodukowano ${daily} kWh.`;
+      else msg=`🌤️ Solar wyprodukował ${daily} kWh, dom zużył ${dailyuse} kWh — oszczędność ${savFmt}${cur}.`;
+      if(battSoc===100) msg+=' ✅ Bateria pełna!';
+      else if(isCharge&&battSoc>80) msg+=` 🔋 Ładowanie, prawie pełna (${bPct}%).`;
+      else if(isDisch&&battSoc<20) msg+=` ⚠️ Bateria rozładowana (${bPct}%)!`;
+      return msg;
+    }
   }
 };
 
@@ -623,7 +655,7 @@ class SolarWeatherCardEditor extends HTMLElement {
         </div>
 
         <div class="opt-row">
-          <label>🌐 Language / Sprache / Lingua / Langue</label>
+          <label>🌐 Language / Sprache / Lingua / Langue / Język</label>
           <div class="lang-grid" id="langGrid">
             ${[
               {v:'vi', flag:'<img src="https://flagcdn.com/16x12/vn.png" width="20" height="14" alt="VN"/> Tiếng Việt'},
@@ -631,6 +663,7 @@ class SolarWeatherCardEditor extends HTMLElement {
               {v:'de', flag:'<img src="https://flagcdn.com/16x12/de.png" width="20" height="14" alt="DE"/> Deutsch'},
               {v:'it', flag:'<img src="https://flagcdn.com/16x12/it.png" width="20" height="14" alt="IT"/> Italiano'},
               {v:'fr', flag:'<img src="https://flagcdn.com/16x12/fr.png" width="20" height="14" alt="FR"/> Français'},
+              {v:'pl', flag:'<img src="https://flagcdn.com/16x12/pl.png" width="20" height="14" alt="PL"/> Polski'},
             ].map(l=>`<div class="lang-btn ${lang===l.v?'on':''}" data-lang="${l.v}">${l.flag}</div>`).join('')}
           </div>
         </div>
@@ -2169,7 +2202,7 @@ window.customCards=window.customCards||[];
 window.customCards.push({
   type:'solar-weather-card',
   name:'Solar Weather Card',
-  description:'Solar + Battery + Weather — particle/wave/line flow, 5 languages (VI/EN/DE/IT/FR), custom pricing, node glow toggle',
+  description:'Solar + Battery + Weather — particle/wave/line flow, 6 languages (VI/EN/DE/IT/FR/PL), custom pricing, node glow toggle',
   preview:false,
   documentationURL:'https://github.com/doanlong1412/solar-weather-card',
 });

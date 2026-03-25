@@ -65,7 +65,7 @@ Card tùy chỉnh cho Home Assistant — hiển thị toàn bộ hệ thống n�
 ### 🎛️ Config Editor
 - **Accordion sections** — chia nhóm entity gọn gàng, ấn để mở/đóng
 - **ha-entity-picker** — dropdown chọn entity như HA native, tự lọc theo domain
-- **5 ngôn ngữ**: 🇻🇳 Tiếng Việt / 🇬🇧 English / 🇩🇪 Deutsch / 🇮🇹 Italiano / 🇫🇷 Français
+- **6 ngôn ngữ**: 🇻🇳 Tiếng Việt / 🇬🇧 English / 🇩🇪 Deutsch / 🇮🇹 Italiano / 🇫🇷 Français / 🇵🇱 Polski
 
 ---
 
